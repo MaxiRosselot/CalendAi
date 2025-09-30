@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CalendAI — Tu agenda inteligente en WhatsApp</title>
+  <meta name="description" content="CalendAI: agenda inteligente por WhatsApp. Conecta tu calendario y automatiza tu día." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f1a;             /* backdrop tint for gradient */
+      --text:#0F172A;            /* slate-900 */
+      --muted:#475569;           /* slate-600 */
+      --card:#ffffff;
+      --ring:#B0BDC5;            /* binder rings */
+      --red:#FF3B30;             /* brand primary */
+      --red-700:#C81E1E;
+      --red-tint:#FFE5E3;        /* subtle header shine */
+      --accent:#0ea5e9;          /* cyan for small accents */
+      --shadow:0 10px 30px rgba(8,15,35,.12), 0 6px 14px rgba(8,15,35,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(255,59,48,.18), transparent 60%),
+        radial-gradient(800px 600px at -10% 10%, rgba(255,129,114,.18), transparent 60%),
+        #ffffff;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font-weight:600; border-radius:14px; padding:12px 18px; border:1px solid rgba(15,23,42,.08); transition:.2s ease-in-out; box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-solid{background:var(--red); color:#fff; border-color:transparent}
+    .btn-solid:hover{background:var(--red-700)}
+    .btn-ghost{background:#fff; color:var(--text)}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; padding:6px 10px; background:#fff; border:1px solid rgba(15,23,42,.08); border-radius:999px; font-size:12px; color:var(--muted)}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:42px; align-items:center; padding:32px 0 18px}
+    .hero h1{font-size:clamp(34px, 5vw, 58px); line-height:1.03; margin:10px 0}
+    .hero p{font-size:18px; color:var(--muted)}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .card{background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid rgba(15,23,42,.06)}
+    /* Inline brand icon */
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo span{font-weight:800; font-size:22px}
+
+    /* Pricing */
+    .pricing{padding:68px 0}
+    .pricing h2{font-size:36px; margin:0 0 6px}
+    .pricing p.sub{color:var(--muted); margin:0 0 20px}
+    .price-grid{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+    .plan{grid-column:span 4; padding:26px; position:relative}
+    .plan.pop{outline:2px solid var(--red);}
+    .plan h3{margin:8px 0 6px}
+    .price{font-size:40px; font-weight:800}
+    .period{color:var(--muted); font-weight:600}
+    .ul{margin:16px 0 22px; padding:0; list-style:none}
+    .ul li{display:flex; align-items:flex-start; gap:10px; margin:10px 0; color:#0b1526}
+    .ul svg{flex:0 0 18px; margin-top:2px}
+
+    /* Sign up */
+    .signup{display:grid; grid-template-columns:1fr 1fr; gap:22px; padding:48px 0 74px}
+    .form{padding:26px}
+    .form h3{margin:0 0 10px}
+    label{display:block; font-size:13px; font-weight:600; color:#334155; margin:16px 0 6px}
+    input, select{width:100%; border-radius:12px; border:1px solid rgba(15,23,42,.12); padding:12px 14px; font-size:15px}
+    .muted{color:var(--muted); font-size:14px}
+
+    /* Footer */
+    footer{padding:36px 0; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      .hero-cta{justify-content:center}
+      .price-grid{grid-template-columns:1fr;}
+      .plan{grid-column:auto}
+      .signup{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="container nav">
+    <div class="logo">
+      <!-- Inline SVG brand icon (red) -->
+      <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF3B30"/>
+            <stop offset="100%" stop-color="#C81E1E"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <rect x="92" y="84" width="328" height="344" rx="64" fill="#fff"/>
+          <rect x="92" y="84" width="328" height="112" rx="64" fill="url(#hdr)"/>
+          <rect x="92" y="84" width="328" height="70" rx="64" fill="#FFE5E3" opacity=".7"/>
+          <g opacity=".95">
+            <circle cx="172" cy="106" r="14" fill="#B0BDC5"/>
+            <rect x="158" y="106" width="28" height="26" rx="8" fill="#B0BDC5"/>
+            <circle cx="340" cy="106" r="14" fill="#B0BDC5"/>
+            <rect x="326" y="106" width="28" height="26" rx="8" fill="#B0BDC5"/>
+          </g>
+          <g transform="translate(256,252)">
+            <path d="M0,-52 C12,-40 20,-28 24,-14 C40,-10 52,-2 58,0 C52,2 40,10 24,14 C20,28 12,40 0,52 C-12,40 -20,28 -24,14 C-40,10 -52,2 -58,0 C-52,-2 -40,-10 -24,-14 C-20,-28 -12,-40 0,-52 Z" fill="#FF3B30"/>
+          </g>
+        </g>
+      </svg>
+      <span>Calend<span style="color:#FF3B30">AI</span></span>
+    </div>
+    <nav style="display:flex; gap:14px; align-items:center">
+      <a class="btn btn-ghost" href="#precios">Precios</a>
+      <a class="btn btn-solid" href="#registro">Crear cuenta</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="badge">✨ Agenda inteligente por WhatsApp</span>
+        <h1>Planifica, confirma y automatiza con <span style="color:var(--red)">CalendAI</span></h1>
+        <p>Conecta tu Google u Outlook Calendar y maneja tu agenda con lenguaje natural. Crea, mueve y cancela en segundos.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#registro">Crear cuenta</a>
+          <a class="btn btn-ghost" href="#precios">Ver precios</a>
+        </div>
+        <p class="muted" style="margin-top:10px">¿Prefieres probar primero? Registro simulado: no guardamos nada real.</p>
+      </div>
+      <!-- Hero mock: card UI -->
+      <div class="card" style="padding:22px">
+        <div style="display:flex; align-items:center; justify-content:space-between">
+          <div style="font-weight:700">Tu agenda de hoy</div>
+          <span class="badge">🟢 Disponible 10:00–16:00</span>
+        </div>
+        <div style="margin-top:14px; border:1px dashed rgba(15,23,42,.15); border-radius:12px; padding:16px">
+          <div style="display:flex; align-items:center; gap:10px; margin:8px 0">
+            <div style="width:10px; height:10px; background:var(--red); border-radius:999px"></div>
+            <div><strong>Instalación</strong> · 10:00–12:00</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin:8px 0">
+            <div style="width:10px; height:10px; background:#10b981; border-radius:999px"></div>
+            <div><strong>Revisión</strong> · 13:00–14:00</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin:8px 0">
+            <div style="width:10px; height:10px; background:#6366f1; border-radius:999px"></div>
+            <div><strong>Cliente Carla</strong> · 15:00–16:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="precios" class="pricing">
+      <h2>Precios simples</h2>
+      <p class="sub">Empieza en minutos. Puedes cambiar de plan cuando quieras.</p>
+      <div class="price-grid">
+        <!-- Starter -->
+        <article class="card plan">
+          <div class="badge">BYO WhatsApp</div>
+          <h3>Starter</h3>
+          <div><span class="price">$5</span> <span class="period">/mes</span></div>
+          <ul class="ul">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Conecta Google u Outlook Calendar
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Acciones básicas: agenda, mover, cancelar
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              30 conversaciones incluidas
+            </li>
+          </ul>
+          <a class="btn btn-solid" href="#registro">Probar Starter</a>
+        </article>
+        <!-- Pro -->
+        <article class="card plan pop">
+          <div class="badge" style="background:var(--red); color:#fff">Más popular</div>
+          <h3>Pro</h3>
+          <div><span class="price">$15</span> <span class="period">/mes</span></div>
+          <ul class="ul">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Todo de Starter + recordatorios
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Plantillas interactivas de WhatsApp
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              400 conversaciones incluidas
+            </li>
+          </ul>
+          <a class="btn btn-solid" href="#registro">Elegir Pro</a>
+        </article>
+        <!-- Team -->
+        <article class="card plan">
+          <div class="badge">Equipos</div>
+          <h3>Team</h3>
+          <div><span class="price">$99</span> <span class="period">/mes + $15/usuario</span></div>
+          <ul class="ul">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Multicalendario y roles
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Pool de 1000 conversaciones
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              SLA y soporte prioritario
+            </li>
+          </ul>
+          <a class="btn btn-ghost" href="#registro">Hablar con ventas</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SIGNUP (simulado) -->
+    <section id="registro" class="signup">
+      <div class="card form">
+        <h3>Crear cuenta</h3>
+        <p class="muted">Es una simulación: no se envían datos a ningún servidor.</p>
+        <form id="signupForm">
+          <label for="email">Correo</label>
+          <input id="email" name="email" type="email" placeholder="tu@correo.com" required />
+          <label for="pass">Contraseña</label>
+          <input id="pass" name="pass" type="password" placeholder="mínimo 8 caracteres" minlength="8" required />
+          <label for="prov">Calendario</label>
+          <select id="prov" name="prov" required>
+            <option value="">Elige proveedor…</option>
+            <option>Google Calendar</option>
+            <option>Microsoft Outlook</option>
+            <option>iCal / ICS</option>
+          </select>
+          <div style="display:flex; gap:12px; margin-top:18px">
+            <button class="btn btn-solid" type="submit">Conectar calendario</button>
+            <button class="btn btn-ghost" type="button" id="demoBtn">Ver demo</button>
+          </div>
+        </form>
+        <div id="signupMsg" class="muted" style="margin-top:14px"></div>
+      </div>
+      <div class="card" style="padding:26px">
+        <h3>¿Cómo funciona?</h3>
+        <ol style="margin:0; padding-left:18px; line-height:1.8">
+          <li>Conecta tu calendario.</li>
+          <li>Escribe a nuestro WhatsApp.</li>
+          <li>Agenda con frases como: <em>“agendar instalación mañana 11–13”</em>.</li>
+          <li>Listo: confirmaciones y recordatorios automáticos.</li>
+        </ol>
+        <div style="margin-top:16px; border:1px solid rgba(15,23,42,.08); padding:14px; border-radius:12px; background:#fff">
+          <strong>Privacidad:</strong> solo pedimos permisos mínimos. Puedes revocar acceso cuando quieras.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div class="muted">© <span id="yr"></span> CalendAI · Hecho con ❤️ en Chile</div>
+      <div class="muted" style="display:flex; gap:12px">
+        <a href="#">Términos</a>
+        <span>•</span>
+        <a href="#">Privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Simulated sign-up flow
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('signupMsg');
+    const demoBtn = document.getElementById('demoBtn');
+
+    function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if(!data.email || !data.pass || !data.prov){
+        msg.textContent = 'Completa todos los campos.'; return;
+      }
+      msg.innerHTML = 'Conectando a <strong>' + data.prov + '</strong>…';
+      await sleep(900);
+      msg.innerHTML = 'Creando cuenta…';
+      await sleep(900);
+      msg.innerHTML = '✅ ¡Listo! Te enviamos un mensaje de bienvenida a WhatsApp.\nPuedes volver a esta página cuando quieras para cambiar tu plan.';
+      form.reset();
+    });
+
+    demoBtn.addEventListener('click', ()=>{
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
